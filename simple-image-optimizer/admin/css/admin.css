@@ -1,0 +1,62 @@
+.sio { --sio-blue: #00a7e1; --sio-dark-blue: #006d94; --sio-light-blue: #55beed; --sio-ink: #1d1d1b; --sio-border: #dcdcde; color: var(--sio-ink); max-width: 1480px; padding: 12px 12px 28px 0; }
+.sio * { box-sizing: border-box; }
+.sio ::selection { background: #c2eafb; color: var(--sio-ink); }
+.sio-header { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin: 8px 0 24px; }
+.sio-header h1 { color: var(--sio-ink); font-size: 27px; font-weight: 600; padding: 0; line-height: 1.3; }
+.sio-header p { margin: 8px 0 0; color: #50575e; }
+.sio-author { white-space: nowrap; text-decoration: none; color: var(--sio-dark-blue); }
+.sio-author strong { letter-spacing: .06em; }
+.sio-metrics { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); background: #fff; border: 1px solid var(--sio-border); border-top: 3px solid var(--sio-blue); }
+.sio-metrics dl { margin: 0; padding: 20px 24px; border-right: 1px solid var(--sio-border); }
+.sio-metrics dl:last-child { border: 0; }
+.sio-metrics dt { color: #50575e; font-size: 13px; }
+.sio-metrics dd { margin: 10px 0 0; font-size: 28px; line-height: 1.2; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.sio-estimate-note { max-width: 100ch; margin: 10px 0 24px; }
+.sio-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(290px,340px); gap: 24px; align-items: start; }
+.sio-main { min-width: 0; }
+.sio-panel { background: #fff; border: 1px solid var(--sio-border); padding: 24px; margin: 0 0 24px; }
+.sio-panel h2 { font-size: 18px; line-height: 1.4; margin: 0; }
+.sio-section-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.sio-status { background: #edf6fa; color: #005a7a; padding: 4px 10px; font-weight: 600; font-size: 12px; border-radius: 3px; }
+.sio-panel p { line-height: 1.6; max-width: 78ch; }
+.sio-actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0; }
+.sio .button-primary { background: var(--sio-dark-blue); border-color: var(--sio-dark-blue); }
+.sio .button-primary:hover { background: #005b7c; border-color: #005b7c; }
+.sio .button:focus-visible, .sio summary:focus-visible, .sio a:focus-visible { outline: 2px solid var(--sio-dark-blue); outline-offset: 3px; box-shadow: none; }
+.sio-progress-wrap { margin: 28px 0 18px; }
+.sio-progress-label { display: flex; justify-content: space-between; gap: 12px; color: #50575e; font-variant-numeric: tabular-nums; margin-bottom: 8px; }
+.sio progress { appearance: none; display: block; width: 100%; height: 10px; border: 0; background: #e7e9eb; border-radius: 2px; accent-color: var(--sio-blue); overflow: hidden; }
+.sio progress::-webkit-progress-bar { background: #e7e9eb; }
+.sio progress::-webkit-progress-value { background: var(--sio-blue); }
+.sio progress::-moz-progress-bar { background: var(--sio-blue); }
+.sio-current { color: #50575e; overflow-wrap: anywhere; font-size: 12px; margin-bottom: 0; }
+.sio-live { font-variant-numeric: tabular-nums; min-height: 21px; font-weight: 600; }
+.sio-results { display: flex; flex-wrap: wrap; gap: 24px 32px; border-top: 1px solid var(--sio-border); padding-top: 20px; margin: 24px 0 8px; }
+.sio-results dt { color: #50575e; font-size: 12px; }
+.sio-results dd { margin: 6px 0 0; font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sio-table-wrap { overflow-x: auto; scrollbar-color: #9ca7ad #f6f7f7; scrollbar-width: thin; }
+.sio-log { table-layout: fixed; }
+.sio-log th:first-child { width: 38%; }
+.sio-log td { overflow-wrap: anywhere; vertical-align: top; }
+.sio-log tr[data-level="error"] td { color: #9b1c20; }
+.sio-log tr[data-level="warning"] td { color: #6e4b00; }
+.sio-settings h2 { margin-bottom: 22px; }
+.sio-settings fieldset { border: 0; padding: 0; margin: 0 0 22px; min-width: 0; }
+.sio-settings label { display: block; font-weight: 500; margin: 16px 0 6px; }
+.sio-settings label span { font-weight: 400; color: #50575e; }
+.sio-settings input[type="number"] { width: 100%; min-height: 36px; caret-color: var(--sio-dark-blue); }
+.sio-field-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sio-settings .description { font-size: 12px; margin: 6px 0 12px; color: #50575e; }
+.sio-settings legend { font-weight: 600; padding: 0; font-size: 14px; }
+.sio-settings .sio-options { border-top: 1px solid var(--sio-border); padding-top: 18px; }
+.sio-options label { line-height: 1.6; }
+.sio-options input { margin-top: 2px; }
+.sio summary { cursor: pointer; font-weight: 600; line-height: 1.6; }
+.sio-environment { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--sio-border); }
+.sio #sio-backup-list li { overflow-wrap: anywhere; margin: 12px 0; }
+.sio .notice { margin: 0 0 20px; }
+.sio .hidden { display: none !important; }
+@media (max-width: 1100px) { .sio-layout { grid-template-columns: minmax(0,1fr) 300px; gap: 16px; } .sio-panel { padding: 20px; } .sio-metrics dl { padding: 18px; } .sio-metrics dd { font-size: 25px; } }
+@media (max-width: 850px) { .sio-layout { grid-template-columns: 1fr; } .sio-settings { grid-row: 2; } .sio-metrics { grid-template-columns: 1fr 1fr; } .sio-metrics dl:nth-child(2) { border-right: 0; } .sio-metrics dl:nth-child(-n+2) { border-bottom: 1px solid var(--sio-border); } }
+@media (max-width: 480px) { .sio { padding-right: 0; } .sio-header { display: block; } .sio-header h1 { font-size: 24px; } .sio-author { display: inline-block; margin-top: 12px; } .sio-panel { padding: 16px; } .sio-metrics dl { padding: 16px 12px; } .sio-metrics dd { font-size: 23px; } .sio-actions .button { white-space: normal; } .sio-log th:first-child { width: 34%; } }
+@media (prefers-reduced-motion: reduce) { .sio progress::-webkit-progress-value { transition: none; } }

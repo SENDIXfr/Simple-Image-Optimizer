@@ -1,0 +1,352 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-14T14:31:04Z",
+  "title": "Design System: Simple Image Optimizer",
+  "extensions": {
+    "colorMeta": {
+      "sendix-blue": {
+        "role": "primary",
+        "displayName": "Bleu SENDIX",
+        "tonalRamp": [
+          "oklch(15.00% 0.14021 232.33)",
+          "oklch(26.43% 0.14021 232.33)",
+          "oklch(37.86% 0.14021 232.33)",
+          "oklch(49.29% 0.14021 232.33)",
+          "oklch(60.71% 0.14021 232.33)",
+          "oklch(72.14% 0.14021 232.33)",
+          "oklch(83.57% 0.14021 232.33)",
+          "oklch(95.00% 0.14021 232.33)"
+        ]
+      },
+      "action-blue": {
+        "role": "primary",
+        "displayName": "Bleu d’action",
+        "tonalRamp": [
+          "oklch(15.00% 0.10254 232.05)",
+          "oklch(26.43% 0.10254 232.05)",
+          "oklch(37.86% 0.10254 232.05)",
+          "oklch(49.29% 0.10254 232.05)",
+          "oklch(60.71% 0.10254 232.05)",
+          "oklch(72.14% 0.10254 232.05)",
+          "oklch(83.57% 0.10254 232.05)",
+          "oklch(95.00% 0.10254 232.05)"
+        ]
+      },
+      "action-blue-hover": {
+        "role": "primary",
+        "displayName": "Bleu d’action au survol",
+        "tonalRamp": [
+          "oklch(15.00% 0.09005 231.81)",
+          "oklch(26.43% 0.09005 231.81)",
+          "oklch(37.86% 0.09005 231.81)",
+          "oklch(49.29% 0.09005 231.81)",
+          "oklch(60.71% 0.09005 231.81)",
+          "oklch(72.14% 0.09005 231.81)",
+          "oklch(83.57% 0.09005 231.81)",
+          "oklch(95.00% 0.09005 231.81)"
+        ]
+      },
+      "sendix-light-blue": {
+        "role": "primary",
+        "displayName": "Bleu clair SENDIX",
+        "tonalRamp": [
+          "oklch(15.00% 0.11736 230.43)",
+          "oklch(26.43% 0.11736 230.43)",
+          "oklch(37.86% 0.11736 230.43)",
+          "oklch(49.29% 0.11736 230.43)",
+          "oklch(60.71% 0.11736 230.43)",
+          "oklch(72.14% 0.11736 230.43)",
+          "oklch(83.57% 0.11736 230.43)",
+          "oklch(95.00% 0.11736 230.43)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Encre SENDIX",
+        "tonalRamp": [
+          "oklch(15.00% 0.00378 106.69)",
+          "oklch(26.43% 0.00378 106.69)",
+          "oklch(37.86% 0.00378 106.69)",
+          "oklch(49.29% 0.00378 106.69)",
+          "oklch(60.71% 0.00378 106.69)",
+          "oklch(72.14% 0.00378 106.69)",
+          "oklch(83.57% 0.00378 106.69)",
+          "oklch(95.00% 0.00378 106.69)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Gris de lecture secondaire",
+        "tonalRamp": [
+          "oklch(15.00% 0.01449 248.15)",
+          "oklch(26.43% 0.01449 248.15)",
+          "oklch(37.86% 0.01449 248.15)",
+          "oklch(49.29% 0.01449 248.15)",
+          "oklch(60.71% 0.01449 248.15)",
+          "oklch(72.14% 0.01449 248.15)",
+          "oklch(83.57% 0.01449 248.15)",
+          "oklch(95.00% 0.01449 248.15)"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Fond WordPress",
+        "tonalRamp": [
+          "oklch(15.00% 0.00133 286.37)",
+          "oklch(26.43% 0.00133 286.37)",
+          "oklch(37.86% 0.00133 286.37)",
+          "oklch(49.29% 0.00133 286.37)",
+          "oklch(60.71% 0.00133 286.37)",
+          "oklch(72.14% 0.00133 286.37)",
+          "oklch(83.57% 0.00133 286.37)",
+          "oklch(95.00% 0.00133 286.37)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Blanc de panneau",
+        "tonalRamp": [
+          "oklch(15.00% 0.00000 0.00)",
+          "oklch(26.43% 0.00000 0.00)",
+          "oklch(37.86% 0.00000 0.00)",
+          "oklch(49.29% 0.00000 0.00)",
+          "oklch(60.71% 0.00000 0.00)",
+          "oklch(72.14% 0.00000 0.00)",
+          "oklch(83.57% 0.00000 0.00)",
+          "oklch(95.00% 0.00000 0.00)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Gris de séparation",
+        "tonalRamp": [
+          "oklch(15.00% 0.00271 286.35)",
+          "oklch(26.43% 0.00271 286.35)",
+          "oklch(37.86% 0.00271 286.35)",
+          "oklch(49.29% 0.00271 286.35)",
+          "oklch(60.71% 0.00271 286.35)",
+          "oklch(72.14% 0.00271 286.35)",
+          "oklch(83.57% 0.00271 286.35)",
+          "oklch(95.00% 0.00271 286.35)"
+        ]
+      },
+      "status-background": {
+        "role": "neutral",
+        "displayName": "Fond d’état",
+        "tonalRamp": [
+          "oklch(15.00% 0.01098 225.98)",
+          "oklch(26.43% 0.01098 225.98)",
+          "oklch(37.86% 0.01098 225.98)",
+          "oklch(49.29% 0.01098 225.98)",
+          "oklch(60.71% 0.01098 225.98)",
+          "oklch(72.14% 0.01098 225.98)",
+          "oklch(83.57% 0.01098 225.98)",
+          "oklch(95.00% 0.01098 225.98)"
+        ]
+      },
+      "status-text": {
+        "role": "primary",
+        "displayName": "Texte d’état",
+        "tonalRamp": [
+          "oklch(15.00% 0.08869 231.25)",
+          "oklch(26.43% 0.08869 231.25)",
+          "oklch(37.86% 0.08869 231.25)",
+          "oklch(49.29% 0.08869 231.25)",
+          "oklch(60.71% 0.08869 231.25)",
+          "oklch(72.14% 0.08869 231.25)",
+          "oklch(83.57% 0.08869 231.25)",
+          "oklch(95.00% 0.08869 231.25)"
+        ]
+      },
+      "progress-track": {
+        "role": "neutral",
+        "displayName": "Rail de progression",
+        "tonalRamp": [
+          "oklch(15.00% 0.00346 247.86)",
+          "oklch(26.43% 0.00346 247.86)",
+          "oklch(37.86% 0.00346 247.86)",
+          "oklch(49.29% 0.00346 247.86)",
+          "oklch(60.71% 0.00346 247.86)",
+          "oklch(72.14% 0.00346 247.86)",
+          "oklch(83.57% 0.00346 247.86)",
+          "oklch(95.00% 0.00346 247.86)"
+        ]
+      },
+      "log-warning": {
+        "role": "semantic",
+        "displayName": "Avertissement du journal",
+        "tonalRamp": [
+          "oklch(15.00% 0.09179 77.99)",
+          "oklch(26.43% 0.09179 77.99)",
+          "oklch(37.86% 0.09179 77.99)",
+          "oklch(49.29% 0.09179 77.99)",
+          "oklch(60.71% 0.09179 77.99)",
+          "oklch(72.14% 0.09179 77.99)",
+          "oklch(83.57% 0.09179 77.99)",
+          "oklch(95.00% 0.09179 77.99)"
+        ]
+      },
+      "log-error": {
+        "role": "semantic",
+        "displayName": "Erreur du journal",
+        "tonalRamp": [
+          "oklch(15.00% 0.16200 25.49)",
+          "oklch(26.43% 0.16200 25.49)",
+          "oklch(37.86% 0.16200 25.49)",
+          "oklch(49.29% 0.16200 25.49)",
+          "oklch(60.71% 0.16200 25.49)",
+          "oklch(72.14% 0.16200 25.49)",
+          "oklch(83.57% 0.16200 25.49)",
+          "oklch(95.00% 0.16200 25.49)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Titre de page",
+        "purpose": "Famille héritée de WordPress ; taille mobile 24px."
+      },
+      "title": {
+        "displayName": "Titre de panneau",
+        "purpose": "Hiérarchie opérationnelle native."
+      },
+      "body": {
+        "displayName": "Texte courant",
+        "purpose": "Famille héritée de WordPress. Taille de base 13px dans le noyau local ; interligne 1.6 pour les paragraphes de panneaux."
+      },
+      "label": {
+        "displayName": "État compact",
+        "purpose": "Badge d’état textuel."
+      },
+      "metric": {
+        "displayName": "Statistique",
+        "purpose": "Chiffres tabulaires ; 25px jusqu’à 1100px puis 23px jusqu’à 480px."
+      },
+      "result": {
+        "displayName": "Résultat cumulé",
+        "purpose": "Chiffres tabulaires du panneau de traitement."
+      }
+    },
+    "shadows": [],
+    "motion": [],
+    "breakpoints": [
+      {
+        "name": "compact-desktop",
+        "value": "1100px"
+      },
+      {
+        "name": "single-column",
+        "value": "850px"
+      },
+      {
+        "name": "narrow",
+        "value": "480px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Bouton principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Bouton natif WordPress 7.1.3 avec les couleurs principales du plugin. Les styles du thème actif restent hérités en production.",
+      "html": "<button class=\"ds-button-primary\" type=\"button\">Démarrer l’optimisation</button>",
+      "css": ".ds-button-primary{font-family:-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif;font-size:13px;font-weight:500;line-height:2.92307692;min-height:40px;padding:0 16px;border:1px solid;border-radius:2px;cursor:pointer;white-space:normal;background:#006d94;border-color:#006d94;color:#fff}.ds-button-primary:hover{background:#005b7c;border-color:#005b7c}.ds-button-primary:focus-visible{outline:2px solid #006d94;outline-offset:3px;box-shadow:none}.ds-button-primary:active{background:var(--wp-admin-theme-color-darker-20,#183ad6);border-color:var(--wp-admin-theme-color-darker-20,#183ad6);color:#fff}.ds-button-primary:disabled{background:#e2e2e2;border-color:#e2e2e2;color:#8a8a8a;cursor:default}@media(max-width:782px){.ds-button-primary{font-size:14px;line-height:2.71428571;padding:0 14px}}"
+    },
+    {
+      "name": "Bouton secondaire WordPress",
+      "kind": "button",
+      "description": "Analyser, simuler, enregistrer ou télécharger ; le thème WordPress actif fournit les couleurs. Aperçu fondé sur le noyau local 7.1.3.",
+      "html": "<button class=\"ds-button-secondary\" type=\"button\">Analyser</button>",
+      "css": ".ds-button-secondary{font-family:-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif;font-size:13px;font-weight:500;line-height:2.92307692;min-height:40px;padding:0 16px;border:1px solid;border-radius:2px;cursor:pointer;white-space:normal;background:transparent;border-color:var(--wp-admin-theme-color,#3858e9);color:var(--wp-admin-theme-color,#3858e9)}.ds-button-secondary:hover{background:rgba(var(--wp-admin-theme-color--rgb,56,88,233),.04);border-color:var(--wp-admin-theme-color-darker-20,#183ad6);color:var(--wp-admin-theme-color-darker-20,#183ad6)}.ds-button-secondary:focus-visible{outline:2px solid #006d94;outline-offset:3px;box-shadow:none}.ds-button-secondary:active{background:rgba(var(--wp-admin-theme-color--rgb,56,88,233),.08);border-color:var(--wp-admin-theme-color-darker-20,#183ad6);color:var(--wp-admin-theme-color-darker-20,#183ad6)}.ds-button-secondary:disabled{color:#8a8a8a;border-color:#d8d8d8;background:transparent;cursor:default}@media(max-width:782px){.ds-button-secondary{font-size:14px;line-height:2.71428571;padding:0 14px}}"
+    },
+    {
+      "name": "Champ numérique",
+      "kind": "input",
+      "description": "Champ WordPress natif, pleine largeur, avec unité dans le libellé et aide immédiatement après. La hauteur minimale du plugin est 36px.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-field-label\" for=\"ds-width\">Largeur maximale <span>(px)</span></label><input class=\"ds-number\" id=\"ds-width\" type=\"number\" min=\"0\" max=\"20000\" value=\"0\" aria-describedby=\"ds-width-help\"><p class=\"ds-field-help\" id=\"ds-width-help\">0 désactive la limite de largeur.</p></div>",
+      "css": ".ds-field{font-family:-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif;font-size:13px;color:#1d1d1b}.ds-field-label{display:block;font-weight:500;margin:16px 0 6px}.ds-field-label span{font-weight:400;color:#50575e}.ds-number{font-family:inherit;font-size:14px;width:100%;min-height:36px;padding:0 12px;border:1px solid #949494;border-radius:2px;background:#fff;color:#1e1e1e;caret-color:#006d94}.ds-number:focus-visible{border-color:var(--wp-admin-theme-color,#3858e9);box-shadow:0 0 0 var(--wp-admin-border-width-focus,1.5px) var(--wp-admin-theme-color,#3858e9);outline:2px solid transparent}.ds-field-help{font-size:12px;margin:6px 0 12px;color:#50575e;line-height:1.6}"
+    },
+    {
+      "name": "Panneau",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Surface blanche bordée, plate et rectangulaire. L’espacement intérieur suit les seuils du plugin.",
+      "html": "<section class=\"ds-panel\"><h2 class=\"ds-panel-title\">Traitement de la médiathèque</h2><p class=\"ds-panel-copy\">Commencez par analyser les images. Vous pourrez simuler le redimensionnement ou lancer l’optimisation.</p></section>",
+      "css": ".ds-panel{font-family:-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif;font-size:13px;color:#1d1d1b;background:#fff;border:1px solid #dcdcde;padding:24px;margin:0 0 24px}.ds-panel-title{font-size:18px;line-height:1.4;margin:0;font-weight:600}.ds-panel-copy{line-height:1.6;max-width:78ch}@media(max-width:1100px){.ds-panel{padding:20px}}@media(max-width:480px){.ds-panel{padding:16px}}"
+    },
+    {
+      "name": "Badge d’état",
+      "kind": "chip",
+      "refersTo": "status",
+      "description": "Étiquette informative, sans interaction ; l’état est écrit en toutes lettres.",
+      "html": "<span class=\"ds-status\">En pause</span>",
+      "css": ".ds-status{font-family:-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif;background:#edf6fa;color:#005a7a;padding:4px 10px;font-weight:600;font-size:12px;border-radius:3px}"
+    },
+    {
+      "name": "Bande de statistiques",
+      "kind": "custom",
+      "description": "Bande continue à quatre colonnes, puis deux sur écran étroit ; grands chiffres tabulaires et divisions fines.",
+      "html": "<section class=\"ds-metrics\" aria-label=\"Statistiques de la médiathèque\"><dl><dt>Images dans la médiathèque</dt><dd>6</dd></dl><dl><dt>Fichiers hors dimensions à l’analyse</dt><dd>0</dd></dl><dl><dt>Stockage du périmètre</dt><dd>0 octets</dd></dl><dl><dt>Gain potentiel estimé</dt><dd>0 octets</dd></dl></section>",
+      "css": ".ds-metrics{font-family:-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif;font-size:13px;color:#1d1d1b;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border:1px solid #dcdcde;border-top:3px solid #00a7e1}.ds-metrics dl{margin:0;padding:20px 24px;border-right:1px solid #dcdcde}.ds-metrics dl:last-child{border:0}.ds-metrics dt{color:#50575e;font-size:13px}.ds-metrics dd{margin:10px 0 0;font-size:28px;line-height:1.2;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}@media(max-width:1100px){.ds-metrics dl{padding:18px}.ds-metrics dd{font-size:25px}}@media(max-width:850px){.ds-metrics{grid-template-columns:1fr 1fr}.ds-metrics dl:nth-child(2){border-right:0}.ds-metrics dl:nth-child(-n+2){border-bottom:1px solid #dcdcde}}@media(max-width:480px){.ds-metrics dl{padding:16px 12px}.ds-metrics dd{font-size:23px}}"
+    },
+    {
+      "name": "Progression",
+      "kind": "custom",
+      "refersTo": "progress",
+      "description": "Élément progress natif, légende numérique et fichier courant. Aucune transition de largeur.",
+      "html": "<div class=\"ds-progress-wrap\"><div class=\"ds-progress-label\"><label for=\"ds-progress\">3 / 6 fichiers examinés</label><span>50 %</span></div><progress class=\"ds-progress\" id=\"ds-progress\" value=\"50\" max=\"100\">50 %</progress><p class=\"ds-current\">Aucun fichier en cours.</p></div>",
+      "css": ".ds-progress-wrap{font-family:-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif;font-size:13px;margin:28px 0 18px}.ds-progress-label{display:flex;justify-content:space-between;gap:12px;color:#50575e;font-variant-numeric:tabular-nums;margin-bottom:8px}.ds-progress{appearance:none;display:block;width:100%;height:10px;border:0;background:#e7e9eb;border-radius:2px;accent-color:#00a7e1;overflow:hidden}.ds-progress::-webkit-progress-bar{background:#e7e9eb}.ds-progress::-webkit-progress-value{background:#00a7e1}.ds-progress::-moz-progress-bar{background:#00a7e1}.ds-current{color:#50575e;overflow-wrap:anywhere;font-size:12px;margin-bottom:0;line-height:1.6}"
+    },
+    {
+      "name": "Journal des opérations",
+      "kind": "custom",
+      "description": "Tableau natif WordPress à lignes alternées. Préfixes textuels et couleurs signalent les avertissements et erreurs.",
+      "html": "<div class=\"ds-table-wrap\"><table class=\"ds-log\"><thead><tr><th scope=\"col\">Fichier</th><th scope=\"col\">Résultat</th></tr></thead><tbody><tr><td>uploads/2026/10/photo.jpg</td><td>Image examinée.</td></tr><tr class=\"ds-log-warning\"><td>uploads/2026/10/petite.jpg</td><td>Ignoré : dimensions conformes.</td></tr><tr class=\"ds-log-error\"><td>uploads/2026/10/invalide.jpg</td><td>Erreur : image illisible.</td></tr></tbody></table></div>",
+      "css": ".ds-table-wrap{overflow-x:auto;scrollbar-color:#9ca7ad #f6f7f7;scrollbar-width:thin}.ds-log{font-family:-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif;font-size:13px;color:#50575e;border:1px solid #c3c4c7;border-spacing:0;width:100%;background:#fff;table-layout:fixed}.ds-log th{font-weight:400;text-align:left;color:#2c3338;border-bottom:1px solid #c3c4c7;padding:8px 10px}.ds-log th:first-child{width:38%}.ds-log td{padding:8px 10px;overflow-wrap:anywhere;vertical-align:top;line-height:1.5}.ds-log tbody tr:nth-child(odd){background:#f6f7f7}.ds-log .ds-log-warning td{color:#6e4b00}.ds-log .ds-log-error td{color:#9b1c20}@media(max-width:480px){.ds-log th:first-child{width:34%}}"
+    },
+    {
+      "name": "Panneau dépliable",
+      "kind": "custom",
+      "description": "Disclosure natif avec marqueur de navigateur ; utilisé pour les sauvegardes et l’environnement.",
+      "html": "<details class=\"ds-disclosure\"><summary>Sauvegardes des originaux</summary><p>Les sauvegardes facultatives sont chiffrées. Téléchargez les fichiers d’origine depuis les liens ci-dessous.</p></details>",
+      "css": ".ds-disclosure{font-family:-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif;font-size:13px;color:#1d1d1b;background:#fff;border:1px solid #dcdcde;padding:24px;margin:0 0 24px}.ds-disclosure summary{cursor:pointer;font-weight:600;line-height:1.6}.ds-disclosure summary:focus-visible{outline:2px solid #006d94;outline-offset:3px;box-shadow:none}.ds-disclosure p{line-height:1.6;max-width:78ch}@media(max-width:1100px){.ds-disclosure{padding:20px}}@media(max-width:480px){.ds-disclosure{padding:16px}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Le poste de travail WordPress",
+    "overview": "L’interface prolonge l’administration WordPress. Elle privilégie les composants natifs, la lecture des états et la maîtrise du traitement. La signature SENDIX reste discrète : filet bleu, progression, action principale et lien d’auteur.\n\nLes surfaces sont blanches, bordées et plates sur le fond gris de WordPress. Les libellés français, les explications proches des options et les informations numériques structurent l’écran. Aucun visuel généré, aucune composition promotionnelle ni affirmation marketing ne fait partie de ce système.",
+    "keyCharacteristics": [
+      "Composants et typographie de l’administration WordPress.",
+      "Accents SENDIX mesurés et texte sombre.",
+      "Panneaux plats, densité fonctionnelle et états explicites.",
+      "Contrôles qui se replient sans masquer les explications."
+    ],
+    "rules": [
+      {
+        "name": "The Native Controls Rule",
+        "body": "Conserver les états et couleurs natifs de WordPress sur les contrôles non personnalisés ; les accents SENDIX ne remplacent pas le thème global d’administration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Flat Surface Rule",
+        "body": "Les panneaux restent plats : distinguer les zones par bordure, espacement et hiérarchie typographique.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** réutiliser les composants et la typographie WordPress avant de créer une variante personnalisée.",
+      "**Do** réserver les accents SENDIX aux repères, à la progression et aux actions principales existantes.",
+      "**Do** garder les explications de risque à côté des miniatures, fichiers non référencés, sauvegardes et uploads automatiques.",
+      "**Do** rendre les états, les actions disponibles et la reprise compréhensibles en texte.",
+      "**Do** vérifier les retours à la ligne des commandes, compteurs et chemins sur les écrans étroits."
+    ],
+    "donts": [
+      "**Don't** ajouter de police, d’illustration, de composition promotionnelle ou d’affirmation marketing à cet outil d’administration.",
+      "**Don't** remplacer les contrôles natifs par des capsules, des cartes flottantes ou des ombres décoratives.",
+      "**Don't** cacher les conséquences des options pour réduire la hauteur de la page.",
+      "**Don't** utiliser la couleur seule pour exprimer un état, un avertissement ou une erreur.",
+      "**Don't** animer la largeur de la progression ou bloquer le retour à la ligne des contrôles mobiles."
+    ]
+  }
+}
