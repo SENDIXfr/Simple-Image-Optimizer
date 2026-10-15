@@ -1,6 +1,6 @@
 <?php
 require __DIR__ . '/faults.php';
-require dirname( __DIR__ ) . '/.dev/wordpress/wp-load.php';
+require ( getenv( 'SIO_TEST_WP' ) ?: dirname( __DIR__ ) . '/.dev/wordpress' ) . '/wp-load.php';
 require_once ABSPATH . 'wp-admin/includes/image.php';
 require_once ABSPATH . 'wp-admin/includes/file.php';
 require_once ABSPATH . 'wp-admin/includes/media.php';
@@ -232,4 +232,5 @@ $uploaded_id = wp_insert_attachment( array( 'post_mime_type' => 'image/jpeg', 'p
 $generated = wp_generate_attachment_metadata( $uploaded_id, $full_path ); wp_update_attachment_metadata( $uploaded_id, $generated );
 check( 1920 === $generated['height'] && ! empty( $generated['sizes'] ), 'WordPress génère normalement les miniatures de l’upload optimisé' );
 update_option( 'sio_settings', Settings::defaults(), false );
-echo "\n$passed assertions passed, WordPress " . get_bloginfo( 'version' ) . ', PHP ' . PHP_VERSION . ", WP_Image_Editor_GD.\n";
+$tested_editor = wp_get_image_editor( $full_path );
+echo "\n$passed assertions passed, WordPress " . get_bloginfo( 'version' ) . ', PHP ' . PHP_VERSION . ', ' . get_class( $tested_editor ) . '. Database: ' . $wpdb->db_server_info() . ".\n";

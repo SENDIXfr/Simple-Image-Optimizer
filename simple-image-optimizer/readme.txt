@@ -4,109 +4,131 @@ Tags: images, resize, media, optimization, uploads
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Redimensionnez les images trop grandes sur votre serveur, sans changer leurs adresses ni convertir les formats. Par SENDIX, https://sendix.fr.
+Resize oversized JPEG, PNG and WebP images locally, in resumable batches, with unchanged URLs and optional encrypted backups.
 
 == Description ==
 
-Simple Image Optimizer réduit la hauteur des JPEG, PNG et WebP à 1920 px par défaut, avec ratio conservé et qualité JPEG/WebP de 85 %. La largeur maximale est facultative (0 = aucune limite). Les images déjà conformes ne sont pas réencodées.
+Simple Image Optimizer reduces oversized images on your own server. By SENDIX, https://sendix.fr.
 
-L'outil se trouve dans Outils > Simple Image Optimizer. Il propose une analyse, une simulation, des lots de 5 fichiers par défaut, une progression persistante, pause/reprise/arrêt, un journal JSONL et des sauvegardes chiffrées facultatives. L'optimisation des nouveaux uploads est désactivée par défaut.
+Default settings: maximum height 1920 px, no width limit, JPEG/WebP quality 85 and five files per batch. Aspect ratio is preserved, small images are never enlarged and formats are never converted.
 
-Tout le traitement se déroule sur votre serveur via wp_get_image_editor(). Aucun envoi d'image, API distante, CDN, télémétrie ou exécutable système. WordPress privilégie normalement Imagick et se replie sur GD pour les formats qu'il peut décoder et encoder.
+The tool is available under Tools > Simple Image Optimizer. It includes analysis, a read-only simulation, resumable AJAX batches, pause/resume/stop, operation logs and optional encrypted backups. Automatic optimization of standard WordPress uploads is disabled by default.
+
+Processing uses the native WordPress image editor, normally preferring Imagick and falling back to GD. No image is sent to an API, external service or CDN. No telemetry, account or subscription is required.
+
+The interface and messages are available in English and French. WordPress selects the administrator's language; English is the source language. The plugin includes French PHP and JavaScript catalogs for offline use and a POT file for additional translations. Historical log entries retain the language used when they were recorded.
 
 == Installation ==
 
-1. Effectuez une sauvegarde complète du site (base de données et uploads).
-2. Dans Extensions > Ajouter une extension > Téléverser une extension, sélectionnez simple-image-optimizer-1.0.0.zip.
-3. Activez le plugin, puis ouvrez Outils > Simple Image Optimizer.
-4. Vérifiez l'environnement et les paramètres, puis lancez Analyser ou Simuler.
-5. Lancez l'optimisation après lecture des résultats. La sauvegarde facultative augmente le stockage occupé.
+1. Back up your complete site, including the database and uploads.
+2. Upload the plugin ZIP under Plugins > Add New > Upload Plugin, then activate it.
+3. Open Tools > Simple Image Optimizer and review Server requirements.
+4. Select your scope and limits, then Analyze or Simulate before optimization.
+5. Enable automatic uploads or encrypted backups only if you need them.
 
-Le dossier uploads et les fichiers à modifier doivent être accessibles en écriture par l'utilisateur PHP-FPM. Un verrou local flock() est indispensable ; un échec de verrouillage bloque le traitement. Sur un stockage partagé entre plusieurs serveurs, vérifiez que flock est effectivement partagé et fiable avant utilisation.
+On multisite, activate and configure the plugin separately for each site. Network activation is not supported.
 
-L'activation réseau multisite est refusée : activez et configurez le plugin séparément sur chaque site.
+== Server requirements ==
 
-== Fonctionnement ==
+* WordPress 6.5 or later; PHP 8.1 or later for code compatibility. Use a PHP branch still receiving security updates in production, preferably PHP 8.3 or later.
+* Production database targets: MySQL 8.0+ or MariaDB 10.6+. The plugin uses native wpdb APIs and custom tables. SQLite is used for isolated development tests and is not a production support commitment.
+* Imagick or GD with read/write support for the formats you process. Unsupported formats are skipped. Analysis and simulation do not require an image encoder.
+* A local uploads directory, readable and writable by PHP, on a filesystem supporting same-directory atomic rename and reliable flock locks.
+* 256 MB PHP memory is a recommended baseline; 512 MB is recommended for large smartphone photos. This is not a guarantee for every image: a per-file memory budget may refuse very large images.
+* OpenSSL with AES-256-GCM is required only for encrypted backups.
+* A modern browser with JavaScript and access to WordPress admin-ajax.php.
 
-= Périmètres =
+The Server requirements panel reports memory, available image formats, local access, locking and backup support. Missing optimization requirements block optimization while preserving analysis where possible. The plugin never installs extensions, changes PHP limits or edits server configuration.
 
-Par défaut : fichiers principaux référencés par les pièces jointes, y compris les versions -scaled et le fichier original_image conservé par WordPress. Leurs noms, extensions, chemins, GUID et URLs ne changent pas. Les originaux WordPress peuvent donc être redimensionnés, mais ne sont jamais supprimés. Les sauvegardes de retouche _wp_attachment_backup_sizes sont seulement indexées et restent intactes.
+Files outside uploads, remote/offloaded files, descendant symlinks, unsupported formats, animated PNG/WebP images and multipage JPEGs are excluded. A shared filesystem must provide a lock shared by every worker; otherwise it is outside the supported production setup.
 
-Miniatures : option distincte. Les tailles intermédiaires dépassant les limites sont réduites sur place et leurs dimensions/filesize sont mises à jour. Le nom de la taille WordPress (par exemple large) ne change pas. Une miniature exclue reste intacte, même si elle est plus grande que la nouvelle image principale. Aucun fichier n'est supprimé et aucune régénération générale n'est lancée. Si votre thème exige une résolution supérieure, choisissez d'autres limites avant l'optimisation.
+A batch normally yields after a short time budget, but one image can still hit a PHP/proxy execution limit. Reduce the batch size for slow hosts; reducing a batch does not reduce the memory required for a single image.
 
-Fichiers non référencés : mode séparé. Le plugin indexe d'abord les références de la médiathèque puis parcourt uploads par dossiers, sans suivre de liens symboliques. Une vérification conservatrice de la base est répétée avant traitement. Un fichier sans référence de pièce jointe peut néanmoins servir dans le contenu, le CSS, un thème, Elementor ou une extension ; ce mode ne constitue pas une preuve d'inutilité. Il ne supprime rien. Les fichiers de variantes identifiés dans les métadonnées et les sauvegardes de retouche sont exclus.
+== Processing and safety ==
 
-Les médias déportés dans un stockage objet ou hors uploads, les liens symboliques descendants, les formats non supportés, les PNG/WebP animés, les conteneurs tronqués et les fichiers incompatibles sont ignorés ou journalisés en erreur. Les images absentes sont signalées sans interrompre les autres fichiers.
+= Media library, originals and thumbnails =
 
-= Analyse et simulation =
+By default, the plugin selects the main attachment file, including -scaled versions, and the original_image file retained by WordPress. Original files may be resized but are never deleted. Attachment URLs, GUIDs, names, extensions and paths are kept.
 
-L'analyse et la simulation n'encodent, ne redimensionnent et ne modifient aucun fichier image, miniature, sauvegarde ou métadonnée de pièce jointe. La progression, les références et le journal sont conservés dans des tables WordPress. Le fichier de verrouillage est préparé à l'activation puis ouvert en lecture pour flock().
+WordPress edit backups listed in _wp_attachment_backup_sizes are protected. Thumbnails are a separate option: only oversized selected intermediate files are reduced, and their stored dimensions/filesize are updated. Excluded thumbnails remain unchanged, even if larger than the new main file. No general thumbnail regeneration or unused-file deletion takes place.
 
-Le total d'images en tête de page compte les pièces jointes images WordPress, tous formats confondus. Les autres compteurs portent sur les fichiers physiques JPEG/PNG/WebP du périmètre sélectionné et se remplissent au fil de l'analyse. Les doublons de chemins sont dédupliqués.
+Choose limits appropriate for product zoom, printing or other high-resolution uses. Test third-party builders, galleries, offload/conversion plugins and caches in your own staging environment. Existing URLs are preserved; purge relevant caches/CDNs after replacing files.
 
-L'estimation est une heuristique : poids source × surface retirée × 0,7. Elle ne prédit ni le taux de compression ni les quotas réels. La simulation vérifie les en-têtes et dimensions, mais ne prouve pas que l'éditeur du serveur pourra décoder/encoder chaque image. Une image peut rester hors dimensions si le résultat optimisé n'est pas plus léger.
+= Unreferenced files =
 
-= Intégrité des remplacements =
+This is a separate opt-in scope. The plugin first indexes media references, then traverses uploads using a persistent directory queue. It does not follow symlinks. References are checked again before processing.
 
-Un temporaire .sio-tmp-<aléatoire>.jpg/.png/.webp est réservé dans le dossier de la source. Le MIME d'encodage est explicite ; les filtres de conversion de format sont neutralisés uniquement pendant l'opération. L'orientation EXIF (1 à 8) est appliquée avant le redimensionnement, y compris lorsque l'extension PHP EXIF n'est pas disponible. La transparence est laissée au moteur natif WordPress.
+A file with no attachment reference can still be used in content, CSS, a theme or a page builder. This mode is not proof that a file is unused, and it never deletes files. Review the simulation before using it. Avoid major directory changes during an inventory; run a new analysis afterward to include new media.
 
-La sortie est vérifiée (format, dimensions, orientation, poids non nul et décodage par l'éditeur). Si elle est aussi lourde ou plus lourde, la source est conservée. Les permissions, le propriétaire et le groupe doivent pouvoir être préservés. Une empreinte SHA-256 protège contre une modification de la source pendant l'encodage. Le remplacement utilise rename() sur le même volume ; aucun repli par suppression puis copie n'est utilisé.
+= Simulation and estimates =
 
-Les temporaires sont nettoyés dans finally et au shutdown PHP. Lors d'une terminaison brutale, leur chemin est conservé dans le reçu de la file pour nettoyage à la reprise. Un arrêt matériel brutal peut empêcher tout nettoyage immédiat ; les fichiers internes .sio* sont toujours exclus des inventaires.
+Analysis and simulation do not encode, resize or modify image files, backups, thumbnails or attachment metadata. They retain progress, references and logs in the database. The lock file is prepared during activation and opened for reading when acquiring flock.
 
-Les quotas utilisateurs ne sont pas toujours visibles via disk_free_space(). Le plugin vérifie l'espace si disponible, puis les retours d'écriture, la validation du temporaire et les synchronisations. Une image supérieure à 100 mégapixels ou dont le budget mémoire estimé ne tient pas dans memory_limit est refusée prudemment. Un seul encodage très lent peut encore atteindre la limite PHP : réduisez les dimensions des sources hors ligne ou augmentez les ressources du serveur. Diminuer la taille d'un lot ne réduit pas la mémoire requise pour une seule image.
+The total image count refers to image attachments in WordPress, across all formats. Other counters refer to unique physical JPEG/PNG/WebP files in the selected scope and fill in as they are examined.
 
-= Reprise et concurrence =
+Potential savings use an approximate formula: source bytes × removed pixel area × 0.7. This is not a compression or disk-quota guarantee. Simulation checks headers and dimensions, not the complete encoder pipeline. An oversized image may remain unchanged if its encoded result is not smaller.
 
-L'inventaire de la médiathèque est paginé par identifiant, avec un maximum figé au démarrage. La file contient un enregistrement par fichier, sans rescan général à chaque lot. Le mode orphelins conserve sa file de dossiers et son décalage d'entrée ; seul le dossier en cours est rouvert. Évitez les changements massifs d'arborescence pendant cet inventaire, puis relancez une analyse pour inclure les nouveaux médias.
+= Validated replacement =
 
-Chaque fichier a un état persistant et un reçu préparé avant rename(). Après interruption, la reprise compare l'empreinte du fichier au reçu, termine la mise à jour des métadonnées si le remplacement a eu lieu et ne recompte pas les économies. Une erreur de métadonnées met le traitement en pause pour conserver ce reçu. L'action Arrêter réconcilie également les remplacements interrompus avant de fermer le traitement.
+The source is oriented using EXIF before dimensions are calculated. A temporary file with a matching extension and explicit encoding MIME is created beside the source. Conversion filters are disabled only for this operation.
 
-Un verrou flock partagé par les actions et les uploads empêche deux requêtes d'optimisation de ce plugin de s'exécuter simultanément. Le verrou est libéré avec le processus, sans bail à expiration risquant de chevaucher un ancien worker. Un deuxième traitement ne peut être créé tant que le premier est actif ou en pause. Plusieurs onglets peuvent consommer la même file en série ; ils ne créent pas une seconde optimisation.
+The output is checked for format, dimensions, orientation, size and successful decoding before replacement. A larger or equal-sized result is discarded. Source permissions, owner and group must be preservable. SHA-256 detects a changed source during encoding. Replacement uses rename on the same volume, with no delete-then-copy fallback.
 
-Les paramètres sont figés pour un traitement. Les fichiers sans gain sont reconnus par empreinte et paramètres pour éviter des tentatives répétées. Les fichiers devenus conformes sont ignorés. Un changement de contenu ou de paramètres permet une nouvelle tentative.
+Temporary files are cleaned in finally and PHP shutdown handlers. A receipt records the temporary path before encoding and the validated output before rename. A killed process can be reconciled when resumed; an immediate cleanup cannot be guaranteed after a system crash.
 
-Fermer le navigateur empêche l'envoi de nouveaux lots ; le lot déjà reçu peut finir. Réouvrir la page reprend automatiquement un traitement actif. Pause et arrêt attendent la fin du lot reçu. Une erreur réseau, HTML de WAF, HTTP ou délai de 45 secondes arrête la boucle du navigateur sans effacer l'avancement. Utilisez Reprendre pour relire l'état serveur avant de continuer. Une session expirée nécessite une actualisation.
+Available disk space is checked when possible. User quotas are not always reported by disk_free_space, so writes, output validation and synchronization are also checked. Images over 100 megapixels, insufficient memory and incomplete writes fail conservatively without replacing the source.
 
-= Nouveaux uploads =
+= Resume and concurrency =
 
-L'option désactivée par défaut intervient via wp_handle_upload (upload et sideload), après placement dans uploads et avant la génération standard des métadonnées et miniatures. Elle ne change ni URL ni type. Si le verrou est occupé ou une optimisation échoue, le fichier reste disponible pour WordPress et l'événement est journalisé. Les mécanismes d'upload qui contournent les hooks natifs, ou qui génèrent toutes leurs tailles dans le navigateur, peuvent nécessiter une optimisation ultérieure de la médiathèque.
+Media inventory is paginated by attachment ID, with a maximum ID fixed at job creation. The persistent queue deduplicates physical paths. Orphan inventory reopens only its current directory and persists the directory frontier and entry offset.
 
-= Sauvegardes =
+A request-scoped OS lock prevents concurrent optimization requests, including automatic uploads. No expiring worker lease is used. A new job cannot be created while an existing one is running or paused. Several administrator tabs can consume the same queue sequentially.
 
-Chaque source effectivement remplacée peut être sauvegardée avant rename(). Les octets sont chiffrés par blocs AES-256-GCM authentifiés dans uploads/.sio-private-<aléatoire>/<aléatoire>.sio. La sauvegarde entière est relue, authentifiée et comparée à l'empreinte source avant le remplacement. La clé indépendante est stockée dans l'option sio_backup_key (non autoload).
+Receipts reconcile interruptions between file replacement and metadata updates, without counting savings twice. A metadata error pauses the job while retaining its receipt. Stop also reconciles committed replacements before closing the job.
 
-Une sauvegarde et sa clé doivent être conservées ensemble : incluez la base dans vos sauvegardes de site. Le téléchargement administratif vérifie manage_options et un nonce, authentifie le contenu puis restitue les octets du fichier source. Les 10 dernières sauvegardes figurent dans l'interface ; toutes restent enregistrées en base. Aucune restauration ni purge automatique.
+Closing the browser suspends new requests; an already received batch can finish. Reopening the page resumes an active job. Pause and stop take effect after the current batch. HTTP errors, WAF HTML, session expiry and the browser's 45-second request timeout retain saved progress. Resume rereads server state before continuing. Lock retries are bounded to avoid an endless silent retry loop.
 
-Les gains affichés sont les octets retirés des sources, hors sauvegardes, journaux et surcoût de chiffrement. Avec sauvegardes, le stockage total peut augmenter. Exportez et archivez celles-ci selon votre politique de conservation. Un fichier téléchargé seul ne restaure pas les anciennes métadonnées : pour revenir intégralement en arrière, utilisez la sauvegarde complète du site.
+Settings are fixed for each job. Files already within the limits are skipped. No-gain results are tracked by content and settings to avoid repeated encoding attempts.
 
-Le dossier privé comporte des protections Apache/IIS. Sur Nginx, ajoutez si votre hébergeur le permet :
+= Automatic uploads =
 
-location ~ /\.sio { deny all; }
+The optional wp_handle_upload filter handles standard uploads and sideloads after the file is moved into uploads and before WordPress creates attachment metadata and thumbnails. If optimization is unavailable or the lock is busy, WordPress keeps the valid upload and the event is logged. Custom mechanisms bypassing standard hooks may need subsequent library processing.
 
-Les sauvegardes restent chiffrées même si une règle du serveur ne bloque pas leur téléchargement. Le plugin ne modifie jamais la configuration du serveur.
+= Backups and retained data =
 
-= Données et désinstallation =
+Backups are optional and consume additional storage. Original bytes are encrypted in independently authenticated AES-256-GCM chunks under uploads/.sio-private-<random>/*.sio. The entire backup is authenticated and checked against the source checksum before replacement. The independent key is stored in the non-autoload sio_backup_key option.
 
-Tables par site : sio_jobs, sio_items, sio_refs, sio_dirs, sio_logs, sio_history, sio_backups (avec le préfixe WordPress). Les journaux conservent les chemins relatifs, résultats et gains ; ils peuvent croître sur une médiathèque volumineuse. Aucun chemin absolu n'est envoyé volontairement au navigateur ou dans les exports.
+Administrative downloads require manage_options and a nonce. The ten newest backups are listed in the interface; all backup records are retained. Keep the database and .sio files together. A downloaded source alone does not restore old attachment metadata; use a complete site backup for full rollback. No automatic restoration or purge is provided.
 
-La désactivation conserve progression et réglages. La désinstallation efface les tables opérationnelles et les réglages, mais conserve les fichiers .sio, la table sio_backups, sio_backup_key et sio_private_token pour permettre un téléchargement après réinstallation. Elle ne supprime jamais d'image, d'original ou de miniature. Les sauvegardes nécessitent une purge manuelle explicite après archivage. Les statistiques cumulées opérationnelles repartent de zéro après désinstallation.
+Displayed savings are gross source-byte savings, excluding backups, encryption overhead and database records. With backups enabled, total storage can increase.
 
-== Sécurité ==
+Apache/IIS protection files are included in the private directory. Nginx administrators may additionally deny URLs matching /.sio. Backups remain encrypted even when webserver access rules do not block a download.
 
-Page, actions et téléchargements réservés à manage_options. Nonces, POST pour AJAX, validation des valeurs, sorties échappées, journal DOM via textContent, chemins résolus à l'intérieur de uploads, aucun endpoint AJAX public ni mot de passe embarqué. Les noms et chemins sont issus de la médiathèque/inventaire serveur et ne sont pas acceptés depuis le navigateur.
+Tables per site, using its WordPress prefix: sio_jobs, sio_items, sio_refs, sio_dirs, sio_logs, sio_history and sio_backups. Logs and job records grow with use.
 
-== Limites et validation ==
+Deactivation keeps settings and progress. Uninstall removes operational tables and settings, but intentionally keeps encrypted backup files, sio_backups, sio_backup_key and sio_private_token. Reinstallation restores authenticated backup downloads. No original, thumbnail or uploaded image is deleted during uninstall. Archive and explicitly purge retained backups according to your own policy.
 
-Consultez VALIDATION.md dans le dépôt de développement pour l'environnement et les tests effectivement exécutés. La compatibilité avec un hébergement précis, Imagick, les plugins de conversion/offload, les caches/CDN et les constructeurs de pages doit être contrôlée sur une préproduction représentative. Purgez les caches de contenu/CDN après remplacement si nécessaire.
+== Security ==
 
-L'interface ne prétend pas mesurer l'espace disque de tous les fichiers uploads : elle mesure les images sélectionnées. Les miniatures ne sont ni régénérées ni supprimées. Les exigences de haute résolution, impression et zoom produits doivent être prises en compte dans le choix des limites.
+Administrative controls and downloads require manage_options. Mutations use authenticated WordPress AJAX, POST, nonces and validated settings. Displayed data is escaped and JavaScript logs use textContent. Paths are resolved within uploads and are never accepted from the browser. There is no public file-modification endpoint or embedded password.
+
+Native local file handles, flock, fsync and rename are intentional: remote WordPress filesystem transports cannot provide the required same-volume atomic replacement, stream authentication and owner preservation. Custom database queues require fresh native wpdb reads instead of stale object caching.
+
+== Documentation ==
+
+French technical documentation is included in docs/README.fr.md. Technical validation, known limits and translation build instructions are included in docs and languages. Presentation assets and WordPress.org submission are separate release steps.
 
 == Changelog ==
 
+= 1.1.0 =
+* Complete English/French PHP and JavaScript localization, including plurals, errors and new logs.
+* Server requirements diagnostics and explicit optimization/backup prerequisites.
+* Prepared SQL identifiers, stricter input handling and bounded lock retries.
+* Compatibility testing and WordPress Plugin Check review.
+
 = 1.0.0 =
-* Première version : files persistantes, API d'images native, orientation, simulation, reprise, métadonnées, uploads facultatifs, sauvegardes chiffrées, journal et interface responsive.
+* Initial local optimizer with persistent batches, simulation, metadata updates, optional uploads, encrypted backups and operation logs.

@@ -2,7 +2,7 @@
 // Local test fixture only. Never included in the installable plugin archive.
 define( 'WP_INSTALLING', true );
 echo "Bootstrap...\n";
-require dirname( __DIR__ ) . '/.dev/wordpress/wp-load.php';
+require ( getenv( 'SIO_TEST_WP' ) ?: dirname( __DIR__ ) . '/.dev/wordpress' ) . '/wp-load.php';
 echo "Bootstrap OK\n";
 require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 add_filter( 'pre_wp_mail', '__return_true' );

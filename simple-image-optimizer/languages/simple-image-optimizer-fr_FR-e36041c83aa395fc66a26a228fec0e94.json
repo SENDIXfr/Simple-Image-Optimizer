@@ -1,0 +1,132 @@
+{
+    "translation-revision-date": "2026-10-15 12:00+0200",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "admin\/js\/optimizer.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "fr_FR",
+                "plural-forms": "nplurals=2; plural=(n > 1);"
+            },
+            "No file in progress.": [
+                "Aucun fichier en cours."
+            ],
+            "No backups.": [
+                "Aucune sauvegarde."
+            ],
+            "Analysis": [
+                "Analyse"
+            ],
+            "Simulation": [
+                "Simulation"
+            ],
+            "Optimization": [
+                "Optimisation"
+            ],
+            "Unreferenced files": [
+                "Fichiers non r\u00e9f\u00e9renc\u00e9s"
+            ],
+            "Media library": [
+                "M\u00e9diath\u00e8que"
+            ],
+            "KB": [
+                "Ko"
+            ],
+            "MB": [
+                "Mo"
+            ],
+            "GB": [
+                "Go"
+            ],
+            "TB": [
+                "To"
+            ],
+            "%s byte": [
+                "%s octet",
+                "%s octets"
+            ],
+            "Unexpected response (HTTP %d). The server, WAF or WordPress session returned HTML or an incomplete response. Your progress is saved; check the connection, then click Resume.": [
+                "R\u00e9ponse inattendue (HTTP %d). Le serveur, le WAF ou la session WordPress a renvoy\u00e9 du HTML ou une r\u00e9ponse incompl\u00e8te. La progression est conserv\u00e9e ; v\u00e9rifiez la connexion puis cliquez sur Reprendre."
+            ],
+            "HTTP error %d. Check the server, then resume.": [
+                "Erreur HTTP %d. V\u00e9rifiez le serveur puis reprenez."
+            ],
+            "The server did not respond within 45 seconds. The batch may still finish. Your progress is saved; wait, then click Resume.": [
+                "Le serveur n\u2019a pas r\u00e9pondu sous 45 secondes. Le lot peut encore se terminer. La progression est conserv\u00e9e ; attendez puis cliquez sur Reprendre."
+            ],
+            "Connection to the server was lost. Files already processed are saved. Restore the connection, then click Resume.": [
+                "Connexion au serveur perdue. Les fichiers d\u00e9j\u00e0 trait\u00e9s sont enregistr\u00e9s. R\u00e9tablissez la connexion puis cliquez sur Reprendre."
+            ],
+            "Backups kept: %s (excluding encryption overhead). Displayed savings are gross.": [
+                "Sauvegardes conserv\u00e9es : %s (hors surco\u00fbt du chiffrement). Les \u00e9conomies affich\u00e9es sont brutes."
+            ],
+            "Running": [
+                "En cours"
+            ],
+            "Paused": [
+                "En pause"
+            ],
+            "Stopped": [
+                "Arr\u00eat\u00e9"
+            ],
+            "Completed": [
+                "Termin\u00e9"
+            ],
+            "Connection interrupted": [
+                "Connexion interrompue"
+            ],
+            "maximum height %s px": [
+                "hauteur maximale %s px"
+            ],
+            "maximum width %s px": [
+                "largeur maximale %s px"
+            ],
+            "batch of %s file": [
+                "lot de %s fichier",
+                "lot de %s fichiers"
+            ],
+            "Inventorying uploads directories\u2026": [
+                "Inventaire des dossiers uploads\u2026"
+            ],
+            "Indexing: %1$s \/ %2$s attachment": [
+                "Indexation : %1$s \/ %2$s pi\u00e8ce jointe",
+                "Indexation : %1$s \/ %2$s pi\u00e8ces jointes"
+            ],
+            "%1$s \/ %2$s file examined": [
+                "%1$s \/ %2$s fichier examin\u00e9",
+                "%1$s \/ %2$s fichiers examin\u00e9s"
+            ],
+            "Reading WordPress references\u2026": [
+                "Lecture des r\u00e9f\u00e9rences WordPress\u2026"
+            ],
+            "%s file optimized": [
+                "%s fichier optimis\u00e9",
+                "%s fichiers optimis\u00e9s"
+            ],
+            "%s error in the queue": [
+                "%s erreur dans la file",
+                "%s erreurs dans la file"
+            ],
+            "%1$s \u00b7 %2$s saved \u00b7 %3$s.": [
+                "%1$s \u00b7 %2$s \u00e9conomis\u00e9s \u00b7 %3$s."
+            ],
+            "No operations logged yet.": [
+                "Aucune op\u00e9ration enregistr\u00e9e pour le moment."
+            ],
+            "Job": [
+                "Traitement"
+            ],
+            "Error: %s": [
+                "Erreur : %s"
+            ],
+            "Skipped: %s": [
+                "Ignor\u00e9 : %s"
+            ],
+            "Settings saved.": [
+                "Param\u00e8tres enregistr\u00e9s."
+            ]
+        }
+    }
+}

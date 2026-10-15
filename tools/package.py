@@ -2,12 +2,14 @@
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 import hashlib
+import re
 
 root = Path(__file__).resolve().parents[1]
 source = root / 'simple-image-optimizer'
 destination = root / 'dist'
 destination.mkdir(exist_ok=True)
-archive = destination / 'simple-image-optimizer-1.0.0.zip'
+version = re.search(r'^\s*\* Version:\s*(\S+)', (source / 'simple-image-optimizer.php').read_text(encoding='utf-8'), re.M).group(1)
+archive = destination / f'simple-image-optimizer-{version}.zip'
 with ZipFile(archive, 'w', compression=ZIP_DEFLATED) as output:
     for file in sorted(source.rglob('*')):
         if file.is_file():
