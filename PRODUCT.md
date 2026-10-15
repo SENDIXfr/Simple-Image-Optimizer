@@ -21,7 +21,7 @@ Outils WordPress, hébergement mutualisé ou VPS ISPConfig/PHP-FPM. Traitements 
 Hauteur 1920 px, largeur optionnelle, qualité 85, lots de 5. Analyse, simulation sans écriture d'image, optimisation, pause/reprise, journal, sauvegardes et upload automatique facultatifs. Traitement séparé des miniatures et fichiers non référencés. Aucune API externe.
 
 ## Brand Commitments
-Nom confirmé : Simple Image Optimizer. Auteur SENDIX, https://sendix.fr. Interface native WordPress, responsive, avec accents #00A7E1 et #55BEED et texte #1D1D1B. Français.
+Nom confirmé : Simple Image Optimizer. Auteur SENDIX, https://sendix.fr. Interface native WordPress, responsive, avec accents #00A7E1 et #55BEED et texte #1D1D1B. Français et anglais selon le profil WordPress, traductions embarquées.
 
 ## Evidence on Hand
 Script de référence resize-wordpress-images.php et cahier des charges joint. Aucun résultat de production fourni.

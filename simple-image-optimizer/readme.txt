@@ -35,7 +35,7 @@ On multisite, activate and configure the plugin separately for each site. Networ
 == Server requirements ==
 
 * WordPress 6.5 or later; PHP 8.1 or later for code compatibility. Use a PHP branch still receiving security updates in production, preferably PHP 8.3 or later.
-* Production database targets: MySQL 8.0+ or MariaDB 10.6+. The plugin uses native wpdb APIs and custom tables. SQLite is used for isolated development tests and is not a production support commitment.
+* Production database targets: MySQL 8.0+ or MariaDB 10.11+. The plugin uses native wpdb APIs and custom tables. SQLite is used for isolated development tests and is not a production support commitment.
 * Imagick or GD with read/write support for the formats you process. Unsupported formats are skipped. Analysis and simulation do not require an image encoder.
 * A local uploads directory, readable and writable by PHP, on a filesystem supporting same-directory atomic rename and reliable flock locks.
 * 256 MB PHP memory is a recommended baseline; 512 MB is recommended for large smartphone photos. This is not a guarantee for every image: a per-file memory budget may refuse very large images.

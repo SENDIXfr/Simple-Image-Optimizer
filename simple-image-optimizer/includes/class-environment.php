@@ -79,13 +79,13 @@ final class Environment {
 		if ( $maria && preg_match( '/(\d+\.\d+\.\d+)-MariaDB/i', $server, $matches ) ) {
 			$version = $matches[1];
 		}
-		$database_supported = ! $sqlite && version_compare( $version, $maria ? '10.6' : '8.0', '>=' );
+		$database_supported = ! $sqlite && version_compare( $version, $maria ? '10.11' : '8.0', '>=' );
 		$checks[] = self::row(
 			__( 'Database', 'simple-image-optimizer' ),
 			$database_supported,
-			$sqlite ? __( 'SQLite is used by the test environment. Production targets are MySQL 8.0+ or MariaDB 10.6+.', 'simple-image-optimizer' ) :
+			$sqlite ? __( 'SQLite is used by the test environment. Production targets are MySQL 8.0+ or MariaDB 10.11+.', 'simple-image-optimizer' ) :
 				/* translators: %s: database server version. */
-				sprintf( __( '%s. Production targets: MySQL 8.0+ or MariaDB 10.6+.', 'simple-image-optimizer' ), $server ),
+				sprintf( __( '%s. Production targets: MySQL 8.0+ or MariaDB 10.11+.', 'simple-image-optimizer' ), $server ),
 			'warning'
 		);
 		return array(

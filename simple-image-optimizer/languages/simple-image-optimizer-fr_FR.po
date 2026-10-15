@@ -528,14 +528,14 @@ msgid "Database"
 msgstr "Base de données"
 
 #: includes/class-environment.php:86
-msgid "SQLite is used by the test environment. Production targets are MySQL 8.0+ or MariaDB 10.6+."
-msgstr "SQLite est utilisé dans l’environnement de test. Les cibles de production sont MySQL 8.0+ ou MariaDB 10.6+."
+msgid "SQLite is used by the test environment. Production targets are MySQL 8.0+ or MariaDB 10.11+."
+msgstr "SQLite est utilisé dans l’environnement de test. Les cibles de production sont MySQL 8.0+ ou MariaDB 10.11+."
 
 #. translators: %s: database server version.
 #: includes/class-environment.php:88
 #, php-format
-msgid "%s. Production targets: MySQL 8.0+ or MariaDB 10.6+."
-msgstr "%s. Cibles de production : MySQL 8.0+ ou MariaDB 10.6+."
+msgid "%s. Production targets: MySQL 8.0+ or MariaDB 10.11+."
+msgstr "%s. Cibles de production : MySQL 8.0+ ou MariaDB 10.11+."
 
 #: includes/class-environment.php:116
 msgid "Encrypted backups require OpenSSL with AES-256-GCM support."
